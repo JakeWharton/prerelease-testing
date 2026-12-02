@@ -62,16 +62,6 @@
     file: gradle.properties
     regex: "VERSION_NAME=(.*)"
 
-"JakeWharton/confundus":
-  pre_build: kotlinUpgradeYarnLock
-  external_dependencies:
-    dokka: libraries.dokkaPlugin
-    kotlin: versions.kotlin
-    mavenPublish: libraries.gradleMavenPublishPlugin
-  version:
-    file: gradle.properties
-    regex: "VERSION_NAME=(.*)"
-
 "JakeWharton/crossword":
   pre_build: kotlinUpgradeYarnLock
   external_dependencies:
@@ -108,6 +98,7 @@
     mavenPublish: libraries.mavenPublishPlugin
   internal_dependencies:
     "JakeWharton/dalvik-dx": libraries.dalvikDx
+    "JakeWharton/picnic": libraries.picnic
     "lysine-dev/okio": libraries.okio
   version:
     file: gradle.properties
@@ -149,18 +140,6 @@
     kotlin: libraries.kotlinGradlePlugin
   internal_dependencies:
     "lysine-dev/okhttp": libraries.okhttp
-
-"JakeWharton/kmp-missing-targets":
-  compile_only: true # Test golden files hard code versions.
-  external_dependencies:
-    agp: libraries.android-gradlePlugin
-    dokka: libraries.dokkaPlugin
-    kotlin: versions.kotlin
-    kotlinx-serialization: libraries.kotlinx-serialization
-    mavenPublish: libraries.gradleMavenPublishPlugin
-  version:
-    file: gradle.properties
-    regex: "VERSION_NAME=(.*)"
 
 "JakeWharton/mosaic":
   external_dependencies:
@@ -225,10 +204,6 @@
 "JakeWharton/shimo":
   external_dependencies:
     mavenPublish: libraries.publishPlugin
-
-"JakeWharton/singular-solution":
-  external_dependencies:
-    kotlin: libraries.kotlin-gradlePlugin
 
 "JakeWharton/test-distribution-gradle-plugin":
   external_dependencies:
@@ -345,25 +320,6 @@
     kotlin: versions.kotlin
     ksp: versions.ksp
     mavenPublish: plugins.mavenPublish
-  version:
-    file: gradle.properties
-    regex: "VERSION_NAME=(.*)"
-
-"square/zstd-kmp":
-  setup:
-    - uses: mlugg/setup-zig@8d6198c65fb0feaa111df26e6b467fea8345e46f # v2.0.5
-      with:
-        version: 0.14.0
-    - run: zig build -p src/jvmMain/resources/jni
-      working-directory: square-zstd-kmp/zstd-kmp
-  external_dependencies:
-    agp: libraries.android-gradle-plugin
-    dokka: libraries.dokka-gradle-plugin
-    kotlin: versions.kotlin
-    mavenPublish: libraries.mavenPublish-gradle-plugin
-  internal_dependencies:
-    "JakeWharton/test-distribution-gradle-plugin": libraries.testDistributionGradlePlugin
-    "lysine-dev/okio": versions.okio
   version:
     file: gradle.properties
     regex: "VERSION_NAME=(.*)"

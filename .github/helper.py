@@ -117,6 +117,8 @@ def generate():
 		raise Exception('actions/setup-python version not found')
 
 	with tempfile.NamedTemporaryFile(mode = 'w', delete = False) as f:
+		f.write('direction: left\n\n')
+
 		for project, config in projects.items():
 			project_org, project_name = project.split('/', 1)
 			quoted_project = '"' + project_org + '"."' + project_name + '"'
@@ -130,7 +132,7 @@ def generate():
 
 		f.close()
 
-		subprocess.run(['d2', '--layout=tala', f.name, '.github/projects.svg'])
+		subprocess.run(['d2', '--layout=elk', f.name, '.github/projects.svg'])
 
 	with open('.github/workflows/build.yaml', 'w') as f:
 		f.write('''name: build

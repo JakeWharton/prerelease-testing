@@ -117,14 +117,16 @@ def generate():
 		raise Exception('actions/setup-python version not found')
 
 	with tempfile.NamedTemporaryFile(mode = 'w', delete = False) as f:
-		f.write('direction: left\n\n')
-
 		for project, config in projects.items():
-			f.write('"' + project + '"\n')
+			project_org, project_name = project.split('/', 1)
+			quoted_project = '"' + project_org + '"."' + project_name + '"'
+			f.write(quoted_project + '\n')
 
 			if 'internal_dependencies' in config:
 				for dep in config['internal_dependencies'].keys():
-					f.write('"' + project + '" -> "' + dep + '"\n')
+					dep_org, dep_name = dep.split('/', 1)
+					quoted_dep = '"' + dep_org + '"."' + dep_name + '"'
+					f.write(quoted_project + ' -> ' + quoted_dep + '\n')
 
 		f.close()
 

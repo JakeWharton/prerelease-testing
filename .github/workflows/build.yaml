@@ -31,7 +31,7 @@ jobs:
       - run: git diff --exit-code
 
   cashapp-licensee:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     if: ${{ !cancelled() }}
     outputs:
       version: ${{ steps.version.outputs.version }}
@@ -76,7 +76,7 @@ jobs:
         if: ${{ needs.square-kotlinpoet.outputs.version != '' }}
       - name: "Patch maven local"
         working-directory: cashapp-licensee
-        run: git grep -l 'mavenCentral()' '*.gradle*' | xargs sed -i "" -E 's/^([[:space:]]+)mavenCentral\(\)$/\1mavenLocal()\n\1mavenCentral()/g'
+        run: git grep -l 'mavenCentral()' '*.gradle*' | xargs sed -i -E 's/^([[:space:]]+)mavenCentral\(\)$/\1mavenLocal()\n\1mavenCentral()/g'
       - name: "Show local change diff"
         working-directory: cashapp-licensee
         run: git diff --patch
@@ -92,7 +92,7 @@ jobs:
         run: perl -ne '/VERSION_NAME=(.*)/ and print "version=$1",$/' cashapp-licensee/gradle.properties | tee -a "$GITHUB_OUTPUT"
 
   cashapp-paraphrase:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     if: ${{ !cancelled() }}
     outputs:
       version: ${{ steps.version.outputs.version }}
@@ -136,7 +136,7 @@ jobs:
         if: ${{ needs.square-kotlinpoet.outputs.version != '' }}
       - name: "Patch maven local"
         working-directory: cashapp-paraphrase
-        run: git grep -l 'mavenCentral()' '*.gradle*' | xargs sed -i "" -E 's/^([[:space:]]+)mavenCentral\(\)$/\1mavenLocal()\n\1mavenCentral()/g'
+        run: git grep -l 'mavenCentral()' '*.gradle*' | xargs sed -i -E 's/^([[:space:]]+)mavenCentral\(\)$/\1mavenLocal()\n\1mavenCentral()/g'
       - name: "Show local change diff"
         working-directory: cashapp-paraphrase
         run: git diff --patch
@@ -155,7 +155,7 @@ jobs:
         run: ../this/gradlew --continue build
 
   cashapp-turbine:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     if: ${{ !cancelled() }}
     outputs:
       version: ${{ steps.version.outputs.version }}
@@ -188,7 +188,7 @@ jobs:
           this/.github/helper.py patch-toml cashapp-turbine plugins.publish key mavenPublish
       - name: "Patch maven local"
         working-directory: cashapp-turbine
-        run: git grep -l 'mavenCentral()' '*.gradle*' | xargs sed -i "" -E 's/^([[:space:]]+)mavenCentral\(\)$/\1mavenLocal()\n\1mavenCentral()/g'
+        run: git grep -l 'mavenCentral()' '*.gradle*' | xargs sed -i -E 's/^([[:space:]]+)mavenCentral\(\)$/\1mavenLocal()\n\1mavenCentral()/g'
       - name: "Show local change diff"
         working-directory: cashapp-turbine
         run: git diff --patch
@@ -207,7 +207,7 @@ jobs:
         run: ../this/gradlew --continue build
 
   JakeWharton-cite:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     if: ${{ !cancelled() }}
     outputs:
       version: ${{ steps.version.outputs.version }}
@@ -241,7 +241,7 @@ jobs:
           this/.github/helper.py patch-toml JakeWharton-cite libraries.gradleMavenPublishPlugin key mavenPublish
       - name: "Patch maven local"
         working-directory: JakeWharton-cite
-        run: git grep -l 'mavenCentral()' '*.gradle*' | xargs sed -i "" -E 's/^([[:space:]]+)mavenCentral\(\)$/\1mavenLocal()\n\1mavenCentral()/g'
+        run: git grep -l 'mavenCentral()' '*.gradle*' | xargs sed -i -E 's/^([[:space:]]+)mavenCentral\(\)$/\1mavenLocal()\n\1mavenCentral()/g'
       - name: "Show local change diff"
         working-directory: JakeWharton-cite
         run: git diff --patch
@@ -260,7 +260,7 @@ jobs:
         run: ../this/gradlew --continue build
 
   JakeWharton-crossword:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     if: ${{ !cancelled() }}
     outputs:
       version: ${{ steps.version.outputs.version }}
@@ -293,7 +293,7 @@ jobs:
           this/.github/helper.py patch-toml JakeWharton-crossword libraries.publishPlugin key mavenPublish
       - name: "Patch maven local"
         working-directory: JakeWharton-crossword
-        run: git grep -l 'mavenCentral()' '*.gradle*' | xargs sed -i "" -E 's/^([[:space:]]+)mavenCentral\(\)$/\1mavenLocal()\n\1mavenCentral()/g'
+        run: git grep -l 'mavenCentral()' '*.gradle*' | xargs sed -i -E 's/^([[:space:]]+)mavenCentral\(\)$/\1mavenLocal()\n\1mavenCentral()/g'
       - name: "Show local change diff"
         working-directory: JakeWharton-crossword
         run: git diff --patch
@@ -312,7 +312,7 @@ jobs:
         run: ../this/gradlew --continue build
 
   JakeWharton-dalvik-dx:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     if: ${{ !cancelled() }}
     outputs:
       version: ${{ steps.version.outputs.version }}
@@ -343,7 +343,7 @@ jobs:
           this/.github/helper.py patch-toml JakeWharton-dalvik-dx libraries.mavenPublishPlugin key mavenPublish
       - name: "Patch maven local"
         working-directory: JakeWharton-dalvik-dx
-        run: git grep -l 'mavenCentral()' '*.gradle*' | xargs sed -i "" -E 's/^([[:space:]]+)mavenCentral\(\)$/\1mavenLocal()\n\1mavenCentral()/g'
+        run: git grep -l 'mavenCentral()' '*.gradle*' | xargs sed -i -E 's/^([[:space:]]+)mavenCentral\(\)$/\1mavenLocal()\n\1mavenCentral()/g'
       - name: "Show local change diff"
         working-directory: JakeWharton-dalvik-dx
         run: git diff --patch
@@ -362,7 +362,7 @@ jobs:
         run: ../this/gradlew --continue build
 
   JakeWharton-dependency-tree-diff:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     if: ${{ !cancelled() }}
     needs:
       - workflow-up-to-date
@@ -391,7 +391,7 @@ jobs:
           this/.github/helper.py patch-toml JakeWharton-dependency-tree-diff libraries.kotlin-gradle-plugin key kotlin
       - name: "Patch maven local"
         working-directory: JakeWharton-dependency-tree-diff
-        run: git grep -l 'mavenCentral()' '*.gradle*' | xargs sed -i "" -E 's/^([[:space:]]+)mavenCentral\(\)$/\1mavenLocal()\n\1mavenCentral()/g'
+        run: git grep -l 'mavenCentral()' '*.gradle*' | xargs sed -i -E 's/^([[:space:]]+)mavenCentral\(\)$/\1mavenLocal()\n\1mavenCentral()/g'
       - name: "Show local change diff"
         working-directory: JakeWharton-dependency-tree-diff
         run: git diff --patch
@@ -400,7 +400,7 @@ jobs:
         run: ../this/gradlew --continue build
 
   JakeWharton-dependency-watch:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     if: ${{ !cancelled() }}
     needs:
       - workflow-up-to-date
@@ -440,7 +440,7 @@ jobs:
         if: ${{ needs.lysine-dev-okhttp.outputs.version != '' }}
       - name: "Patch maven local"
         working-directory: JakeWharton-dependency-watch
-        run: git grep -l 'mavenCentral()' '*.gradle*' | xargs sed -i "" -E 's/^([[:space:]]+)mavenCentral\(\)$/\1mavenLocal()\n\1mavenCentral()/g'
+        run: git grep -l 'mavenCentral()' '*.gradle*' | xargs sed -i -E 's/^([[:space:]]+)mavenCentral\(\)$/\1mavenLocal()\n\1mavenCentral()/g'
       - name: "Show local change diff"
         working-directory: JakeWharton-dependency-watch
         run: git diff --patch
@@ -449,7 +449,7 @@ jobs:
         run: ../this/gradlew --continue build
 
   JakeWharton-diffuse:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     if: ${{ !cancelled() }}
     outputs:
       version: ${{ steps.version.outputs.version }}
@@ -513,7 +513,7 @@ jobs:
         if: ${{ needs.lysine-dev-okio.outputs.version != '' }}
       - name: "Patch maven local"
         working-directory: JakeWharton-diffuse
-        run: git grep -l 'mavenCentral()' '*.gradle*' | xargs sed -i "" -E 's/^([[:space:]]+)mavenCentral\(\)$/\1mavenLocal()\n\1mavenCentral()/g'
+        run: git grep -l 'mavenCentral()' '*.gradle*' | xargs sed -i -E 's/^([[:space:]]+)mavenCentral\(\)$/\1mavenLocal()\n\1mavenCentral()/g'
       - name: "Show local change diff"
         working-directory: JakeWharton-diffuse
         run: git diff --patch
@@ -532,7 +532,7 @@ jobs:
         run: ../this/gradlew --continue build
 
   JakeWharton-dir-stepper:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     if: ${{ !cancelled() }}
     needs:
       - workflow-up-to-date
@@ -561,7 +561,7 @@ jobs:
           this/.github/helper.py patch-toml JakeWharton-dir-stepper versions.kotlin key kotlin
       - name: "Patch maven local"
         working-directory: JakeWharton-dir-stepper
-        run: git grep -l 'mavenCentral()' '*.gradle*' | xargs sed -i "" -E 's/^([[:space:]]+)mavenCentral\(\)$/\1mavenLocal()\n\1mavenCentral()/g'
+        run: git grep -l 'mavenCentral()' '*.gradle*' | xargs sed -i -E 's/^([[:space:]]+)mavenCentral\(\)$/\1mavenLocal()\n\1mavenCentral()/g'
       - name: "Show local change diff"
         working-directory: JakeWharton-dir-stepper
         run: git diff --patch
@@ -570,7 +570,7 @@ jobs:
         run: ../this/gradlew --continue build
 
   JakeWharton-finalization-hook:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     if: ${{ !cancelled() }}
     outputs:
       version: ${{ steps.version.outputs.version }}
@@ -603,7 +603,7 @@ jobs:
           this/.github/helper.py patch-toml JakeWharton-finalization-hook libraries.maven-publish-gradlePlugin key mavenPublish
       - name: "Patch maven local"
         working-directory: JakeWharton-finalization-hook
-        run: git grep -l 'mavenCentral()' '*.gradle*' | xargs sed -i "" -E 's/^([[:space:]]+)mavenCentral\(\)$/\1mavenLocal()\n\1mavenCentral()/g'
+        run: git grep -l 'mavenCentral()' '*.gradle*' | xargs sed -i -E 's/^([[:space:]]+)mavenCentral\(\)$/\1mavenLocal()\n\1mavenCentral()/g'
       - name: "Show local change diff"
         working-directory: JakeWharton-finalization-hook
         run: git diff --patch
@@ -622,7 +622,7 @@ jobs:
         run: ../this/gradlew --continue build
 
   JakeWharton-flip-tables:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     if: ${{ !cancelled() }}
     needs:
       - workflow-up-to-date
@@ -651,7 +651,7 @@ jobs:
           this/.github/helper.py patch-toml JakeWharton-flip-tables libraries.mavenPublishPlugin key mavenPublish
       - name: "Patch maven local"
         working-directory: JakeWharton-flip-tables
-        run: git grep -l 'mavenCentral()' '*.gradle*' | xargs sed -i "" -E 's/^([[:space:]]+)mavenCentral\(\)$/\1mavenLocal()\n\1mavenCentral()/g'
+        run: git grep -l 'mavenCentral()' '*.gradle*' | xargs sed -i -E 's/^([[:space:]]+)mavenCentral\(\)$/\1mavenLocal()\n\1mavenCentral()/g'
       - name: "Show local change diff"
         working-directory: JakeWharton-flip-tables
         run: git diff --patch
@@ -660,7 +660,7 @@ jobs:
         run: ../this/gradlew --continue build
 
   JakeWharton-gitout:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     if: ${{ !cancelled() }}
     needs:
       - workflow-up-to-date
@@ -700,7 +700,7 @@ jobs:
         if: ${{ needs.lysine-dev-okhttp.outputs.version != '' }}
       - name: "Patch maven local"
         working-directory: JakeWharton-gitout
-        run: git grep -l 'mavenCentral()' '*.gradle*' | xargs sed -i "" -E 's/^([[:space:]]+)mavenCentral\(\)$/\1mavenLocal()\n\1mavenCentral()/g'
+        run: git grep -l 'mavenCentral()' '*.gradle*' | xargs sed -i -E 's/^([[:space:]]+)mavenCentral\(\)$/\1mavenLocal()\n\1mavenCentral()/g'
       - name: "Show local change diff"
         working-directory: JakeWharton-gitout
         run: git diff --patch
@@ -709,7 +709,7 @@ jobs:
         run: ../this/gradlew --continue build
 
   JakeWharton-hardcover-data-sync:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     if: ${{ !cancelled() }}
     needs:
       - workflow-up-to-date
@@ -749,7 +749,7 @@ jobs:
         if: ${{ needs.lysine-dev-okhttp.outputs.version != '' }}
       - name: "Patch maven local"
         working-directory: JakeWharton-hardcover-data-sync
-        run: git grep -l 'mavenCentral()' '*.gradle*' | xargs sed -i "" -E 's/^([[:space:]]+)mavenCentral\(\)$/\1mavenLocal()\n\1mavenCentral()/g'
+        run: git grep -l 'mavenCentral()' '*.gradle*' | xargs sed -i -E 's/^([[:space:]]+)mavenCentral\(\)$/\1mavenLocal()\n\1mavenCentral()/g'
       - name: "Show local change diff"
         working-directory: JakeWharton-hardcover-data-sync
         run: git diff --patch
@@ -758,7 +758,7 @@ jobs:
         run: ../this/gradlew --continue build
 
   JakeWharton-jakewharton-com:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     if: ${{ !cancelled() }}
     needs:
       - workflow-up-to-date
@@ -797,7 +797,7 @@ jobs:
         if: ${{ needs.lysine-dev-okhttp.outputs.version != '' }}
       - name: "Patch maven local"
         working-directory: JakeWharton-jakewharton-com
-        run: git grep -l 'mavenCentral()' '*.gradle*' | xargs sed -i "" -E 's/^([[:space:]]+)mavenCentral\(\)$/\1mavenLocal()\n\1mavenCentral()/g'
+        run: git grep -l 'mavenCentral()' '*.gradle*' | xargs sed -i -E 's/^([[:space:]]+)mavenCentral\(\)$/\1mavenLocal()\n\1mavenCentral()/g'
       - name: "Show local change diff"
         working-directory: JakeWharton-jakewharton-com
         run: git diff --patch
@@ -806,7 +806,7 @@ jobs:
         run: ../this/gradlew --continue build
 
   JakeWharton-mosaic:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     if: ${{ !cancelled() }}
     outputs:
       version: ${{ steps.version.outputs.version }}
@@ -870,7 +870,7 @@ jobs:
         if: ${{ needs.JakeWharton-test-distribution-gradle-plugin.outputs.version != '' }}
       - name: "Patch maven local"
         working-directory: JakeWharton-mosaic
-        run: git grep -l 'mavenCentral()' '*.gradle*' | xargs sed -i "" -E 's/^([[:space:]]+)mavenCentral\(\)$/\1mavenLocal()\n\1mavenCentral()/g'
+        run: git grep -l 'mavenCentral()' '*.gradle*' | xargs sed -i -E 's/^([[:space:]]+)mavenCentral\(\)$/\1mavenLocal()\n\1mavenCentral()/g'
       - name: "Show local change diff"
         working-directory: JakeWharton-mosaic
         run: git diff --patch
@@ -889,7 +889,7 @@ jobs:
         run: ../this/gradlew --continue build
 
   JakeWharton-picnic:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     if: ${{ !cancelled() }}
     outputs:
       version: ${{ steps.version.outputs.version }}
@@ -932,7 +932,7 @@ jobs:
         if: ${{ needs.JakeWharton-crossword.outputs.version != '' }}
       - name: "Patch maven local"
         working-directory: JakeWharton-picnic
-        run: git grep -l 'mavenCentral()' '*.gradle*' | xargs sed -i "" -E 's/^([[:space:]]+)mavenCentral\(\)$/\1mavenLocal()\n\1mavenCentral()/g'
+        run: git grep -l 'mavenCentral()' '*.gradle*' | xargs sed -i -E 's/^([[:space:]]+)mavenCentral\(\)$/\1mavenLocal()\n\1mavenCentral()/g'
       - name: "Show local change diff"
         working-directory: JakeWharton-picnic
         run: git diff --patch
@@ -951,7 +951,7 @@ jobs:
         run: ../this/gradlew --continue build
 
   JakeWharton-plex-auto-trash:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     if: ${{ !cancelled() }}
     needs:
       - workflow-up-to-date
@@ -991,7 +991,7 @@ jobs:
         if: ${{ needs.lysine-dev-okhttp.outputs.version != '' }}
       - name: "Patch maven local"
         working-directory: JakeWharton-plex-auto-trash
-        run: git grep -l 'mavenCentral()' '*.gradle*' | xargs sed -i "" -E 's/^([[:space:]]+)mavenCentral\(\)$/\1mavenLocal()\n\1mavenCentral()/g'
+        run: git grep -l 'mavenCentral()' '*.gradle*' | xargs sed -i -E 's/^([[:space:]]+)mavenCentral\(\)$/\1mavenLocal()\n\1mavenCentral()/g'
       - name: "Show local change diff"
         working-directory: JakeWharton-plex-auto-trash
         run: git diff --patch
@@ -1000,7 +1000,7 @@ jobs:
         run: ../this/gradlew --continue build
 
   JakeWharton-ProcessPhoenix:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     if: ${{ !cancelled() }}
     needs:
       - workflow-up-to-date
@@ -1030,7 +1030,7 @@ jobs:
           this/.github/helper.py patch-toml JakeWharton-ProcessPhoenix libraries.gradleMavenPublishPlugin key mavenPublish
       - name: "Patch maven local"
         working-directory: JakeWharton-ProcessPhoenix
-        run: git grep -l 'mavenCentral()' '*.gradle*' | xargs sed -i "" -E 's/^([[:space:]]+)mavenCentral\(\)$/\1mavenLocal()\n\1mavenCentral()/g'
+        run: git grep -l 'mavenCentral()' '*.gradle*' | xargs sed -i -E 's/^([[:space:]]+)mavenCentral\(\)$/\1mavenLocal()\n\1mavenCentral()/g'
       - name: "Show local change diff"
         working-directory: JakeWharton-ProcessPhoenix
         run: git diff --patch
@@ -1039,7 +1039,7 @@ jobs:
         run: ../this/gradlew --continue build
 
   JakeWharton-radarr-folder-fixer:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     if: ${{ !cancelled() }}
     needs:
       - workflow-up-to-date
@@ -1089,7 +1089,7 @@ jobs:
         if: ${{ needs.lysine-dev-retrofit.outputs.version != '' }}
       - name: "Patch maven local"
         working-directory: JakeWharton-radarr-folder-fixer
-        run: git grep -l 'mavenCentral()' '*.gradle*' | xargs sed -i "" -E 's/^([[:space:]]+)mavenCentral\(\)$/\1mavenLocal()\n\1mavenCentral()/g'
+        run: git grep -l 'mavenCentral()' '*.gradle*' | xargs sed -i -E 's/^([[:space:]]+)mavenCentral\(\)$/\1mavenLocal()\n\1mavenCentral()/g'
       - name: "Show local change diff"
         working-directory: JakeWharton-radarr-folder-fixer
         run: git diff --patch
@@ -1098,7 +1098,7 @@ jobs:
         run: ../this/gradlew --continue build
 
   JakeWharton-RxRelay:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     if: ${{ !cancelled() }}
     needs:
       - workflow-up-to-date
@@ -1127,7 +1127,7 @@ jobs:
           this/.github/helper.py patch-toml JakeWharton-RxRelay libraries.mavenPublishPlugin key mavenPublish
       - name: "Patch maven local"
         working-directory: JakeWharton-RxRelay
-        run: git grep -l 'mavenCentral()' '*.gradle*' | xargs sed -i "" -E 's/^([[:space:]]+)mavenCentral\(\)$/\1mavenLocal()\n\1mavenCentral()/g'
+        run: git grep -l 'mavenCentral()' '*.gradle*' | xargs sed -i -E 's/^([[:space:]]+)mavenCentral\(\)$/\1mavenLocal()\n\1mavenCentral()/g'
       - name: "Show local change diff"
         working-directory: JakeWharton-RxRelay
         run: git diff --patch
@@ -1136,7 +1136,7 @@ jobs:
         run: ../this/gradlew --continue build
 
   JakeWharton-RxReplayingShare:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     if: ${{ !cancelled() }}
     needs:
       - workflow-up-to-date
@@ -1166,7 +1166,7 @@ jobs:
           this/.github/helper.py patch-toml JakeWharton-RxReplayingShare libraries.mavenPublishPlugin key mavenPublish
       - name: "Patch maven local"
         working-directory: JakeWharton-RxReplayingShare
-        run: git grep -l 'mavenCentral()' '*.gradle*' | xargs sed -i "" -E 's/^([[:space:]]+)mavenCentral\(\)$/\1mavenLocal()\n\1mavenCentral()/g'
+        run: git grep -l 'mavenCentral()' '*.gradle*' | xargs sed -i -E 's/^([[:space:]]+)mavenCentral\(\)$/\1mavenLocal()\n\1mavenCentral()/g'
       - name: "Show local change diff"
         working-directory: JakeWharton-RxReplayingShare
         run: git diff --patch
@@ -1175,7 +1175,7 @@ jobs:
         run: ../this/gradlew --continue build
 
   JakeWharton-RxWindowIfChanged:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     if: ${{ !cancelled() }}
     needs:
       - workflow-up-to-date
@@ -1205,7 +1205,7 @@ jobs:
           this/.github/helper.py patch-toml JakeWharton-RxWindowIfChanged libraries.mavenPublishPlugin key mavenPublish
       - name: "Patch maven local"
         working-directory: JakeWharton-RxWindowIfChanged
-        run: git grep -l 'mavenCentral()' '*.gradle*' | xargs sed -i "" -E 's/^([[:space:]]+)mavenCentral\(\)$/\1mavenLocal()\n\1mavenCentral()/g'
+        run: git grep -l 'mavenCentral()' '*.gradle*' | xargs sed -i -E 's/^([[:space:]]+)mavenCentral\(\)$/\1mavenLocal()\n\1mavenCentral()/g'
       - name: "Show local change diff"
         working-directory: JakeWharton-RxWindowIfChanged
         run: git diff --patch
@@ -1214,7 +1214,7 @@ jobs:
         run: ../this/gradlew --continue build
 
   JakeWharton-test-distribution-gradle-plugin:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     if: ${{ !cancelled() }}
     outputs:
       version: ${{ steps.version.outputs.version }}
@@ -1248,7 +1248,7 @@ jobs:
           this/.github/helper.py patch-toml JakeWharton-test-distribution-gradle-plugin libraries.gradleMavenPublishPlugin key mavenPublish
       - name: "Patch maven local"
         working-directory: JakeWharton-test-distribution-gradle-plugin
-        run: git grep -l 'mavenCentral()' '*.gradle*' | xargs sed -i "" -E 's/^([[:space:]]+)mavenCentral\(\)$/\1mavenLocal()\n\1mavenCentral()/g'
+        run: git grep -l 'mavenCentral()' '*.gradle*' | xargs sed -i -E 's/^([[:space:]]+)mavenCentral\(\)$/\1mavenLocal()\n\1mavenCentral()/g'
       - name: "Show local change diff"
         working-directory: JakeWharton-test-distribution-gradle-plugin
         run: git diff --patch
@@ -1267,7 +1267,7 @@ jobs:
         run: ../this/gradlew --continue build
 
   JakeWharton-timber:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     if: ${{ !cancelled() }}
     outputs:
       version: ${{ steps.version.outputs.version }}
@@ -1301,7 +1301,7 @@ jobs:
           this/.github/helper.py patch-toml JakeWharton-timber libraries.gradlePlugin-mavenPublish key mavenPublish
       - name: "Patch maven local"
         working-directory: JakeWharton-timber
-        run: git grep -l 'mavenCentral()' '*.gradle*' | xargs sed -i "" -E 's/^([[:space:]]+)mavenCentral\(\)$/\1mavenLocal()\n\1mavenCentral()/g'
+        run: git grep -l 'mavenCentral()' '*.gradle*' | xargs sed -i -E 's/^([[:space:]]+)mavenCentral\(\)$/\1mavenLocal()\n\1mavenCentral()/g'
       - name: "Show local change diff"
         working-directory: JakeWharton-timber
         run: git diff --patch
@@ -1336,6 +1336,7 @@ jobs:
           repository: JakeWharton/video-swatch
           submodules: true
           path: JakeWharton-video-swatch
+      - run: brew install gnu-sed
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: 'zulu'
@@ -1360,7 +1361,7 @@ jobs:
       - run: brew install ffmpeg
       - name: "Patch maven local"
         working-directory: JakeWharton-video-swatch
-        run: git grep -l 'mavenCentral()' '*.gradle*' | xargs sed -i "" -E 's/^([[:space:]]+)mavenCentral\(\)$/\1mavenLocal()\n\1mavenCentral()/g'
+        run: git grep -l 'mavenCentral()' '*.gradle*' | xargs gsed -i -E 's/^([[:space:]]+)mavenCentral\(\)$/\1mavenLocal()\n\1mavenCentral()/g'
       - name: "Show local change diff"
         working-directory: JakeWharton-video-swatch
         run: git diff --patch
@@ -1386,6 +1387,7 @@ jobs:
           repository: lysine-dev/okio
           submodules: true
           path: lysine-dev-okio
+      - run: brew install gnu-sed
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: 'zulu'
@@ -1403,7 +1405,7 @@ jobs:
           this/.github/helper.py patch-toml lysine-dev-okio libraries.vanniktech-publish-plugin key mavenPublish
       - name: "Patch maven local"
         working-directory: lysine-dev-okio
-        run: git grep -l 'mavenCentral()' '*.gradle*' | xargs sed -i "" -E 's/^([[:space:]]+)mavenCentral\(\)$/\1mavenLocal()\n\1mavenCentral()/g'
+        run: git grep -l 'mavenCentral()' '*.gradle*' | xargs gsed -i -E 's/^([[:space:]]+)mavenCentral\(\)$/\1mavenLocal()\n\1mavenCentral()/g'
       - name: "Show local change diff"
         working-directory: lysine-dev-okio
         run: git diff --patch
@@ -1422,7 +1424,7 @@ jobs:
         run: ../this/gradlew --continue build
 
   lysine-dev-okhttp:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     if: ${{ !cancelled() }}
     outputs:
       version: ${{ steps.version.outputs.version }}
@@ -1477,7 +1479,7 @@ jobs:
         if: ${{ needs.square-kotlinpoet.outputs.version != '' }}
       - name: "Patch maven local"
         working-directory: lysine-dev-okhttp
-        run: git grep -l 'mavenCentral()' '*.gradle*' | xargs sed -i "" -E 's/^([[:space:]]+)mavenCentral\(\)$/\1mavenLocal()\n\1mavenCentral()/g'
+        run: git grep -l 'mavenCentral()' '*.gradle*' | xargs sed -i -E 's/^([[:space:]]+)mavenCentral\(\)$/\1mavenLocal()\n\1mavenCentral()/g'
       - name: "Show local change diff"
         working-directory: lysine-dev-okhttp
         run: git diff --patch
@@ -1493,7 +1495,7 @@ jobs:
         run: perl -ne '/version = (.*)/ and print "version=$1",$/' lysine-dev-okhttp/build.gradle.kts | tee -a "$GITHUB_OUTPUT"
 
   lysine-dev-retrofit:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     if: ${{ !cancelled() }}
     outputs:
       version: ${{ steps.version.outputs.version }}
@@ -1538,7 +1540,7 @@ jobs:
         if: ${{ needs.lysine-dev-okhttp.outputs.version != '' }}
       - name: "Patch maven local"
         working-directory: lysine-dev-retrofit
-        run: git grep -l 'mavenCentral()' '*.gradle*' | xargs sed -i "" -E 's/^([[:space:]]+)mavenCentral\(\)$/\1mavenLocal()\n\1mavenCentral()/g'
+        run: git grep -l 'mavenCentral()' '*.gradle*' | xargs sed -i -E 's/^([[:space:]]+)mavenCentral\(\)$/\1mavenLocal()\n\1mavenCentral()/g'
       - name: "Show local change diff"
         working-directory: lysine-dev-retrofit
         run: git diff --patch
@@ -1557,7 +1559,7 @@ jobs:
         run: ../this/gradlew --continue build
 
   sqldelight-Grammar-Kit-Composer:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     if: ${{ !cancelled() }}
     outputs:
       version: ${{ steps.version.outputs.version }}
@@ -1600,7 +1602,7 @@ jobs:
         if: ${{ needs.square-kotlinpoet.outputs.version != '' }}
       - name: "Patch maven local"
         working-directory: sqldelight-Grammar-Kit-Composer
-        run: git grep -l 'mavenCentral()' '*.gradle*' | xargs sed -i "" -E 's/^([[:space:]]+)mavenCentral\(\)$/\1mavenLocal()\n\1mavenCentral()/g'
+        run: git grep -l 'mavenCentral()' '*.gradle*' | xargs sed -i -E 's/^([[:space:]]+)mavenCentral\(\)$/\1mavenLocal()\n\1mavenCentral()/g'
       - name: "Show local change diff"
         working-directory: sqldelight-Grammar-Kit-Composer
         run: git diff --patch
@@ -1619,7 +1621,7 @@ jobs:
         run: ../this/gradlew --continue build
 
   sqldelight-sql-psi:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     if: ${{ !cancelled() }}
     outputs:
       version: ${{ steps.version.outputs.version }}
@@ -1662,7 +1664,7 @@ jobs:
         if: ${{ needs.sqldelight-Grammar-Kit-Composer.outputs.version != '' }}
       - name: "Patch maven local"
         working-directory: sqldelight-sql-psi
-        run: git grep -l 'mavenCentral()' '*.gradle*' | xargs sed -i "" -E 's/^([[:space:]]+)mavenCentral\(\)$/\1mavenLocal()\n\1mavenCentral()/g'
+        run: git grep -l 'mavenCentral()' '*.gradle*' | xargs sed -i -E 's/^([[:space:]]+)mavenCentral\(\)$/\1mavenLocal()\n\1mavenCentral()/g'
       - name: "Show local change diff"
         working-directory: sqldelight-sql-psi
         run: git diff --patch
@@ -1681,7 +1683,7 @@ jobs:
         run: ../this/gradlew --continue build
 
   sqldelight-sqldelight:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     if: ${{ !cancelled() }}
     outputs:
       version: ${{ steps.version.outputs.version }}
@@ -1766,7 +1768,7 @@ jobs:
         if: ${{ needs.square-kotlinpoet.outputs.version != '' }}
       - name: "Patch maven local"
         working-directory: sqldelight-sqldelight
-        run: git grep -l 'mavenCentral()' '*.gradle*' | xargs sed -i "" -E 's/^([[:space:]]+)mavenCentral\(\)$/\1mavenLocal()\n\1mavenCentral()/g'
+        run: git grep -l 'mavenCentral()' '*.gradle*' | xargs sed -i -E 's/^([[:space:]]+)mavenCentral\(\)$/\1mavenLocal()\n\1mavenCentral()/g'
       - name: "Show local change diff"
         working-directory: sqldelight-sqldelight
         run: git diff --patch
@@ -1785,7 +1787,7 @@ jobs:
         run: ../this/gradlew --continue build -x dockerTest
 
   square-kotlinpoet:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     if: ${{ !cancelled() }}
     outputs:
       version: ${{ steps.version.outputs.version }}
@@ -1819,7 +1821,7 @@ jobs:
           this/.github/helper.py patch-toml square-kotlinpoet plugins.mavenPublish key mavenPublish
       - name: "Patch maven local"
         working-directory: square-kotlinpoet
-        run: git grep -l 'mavenCentral()' '*.gradle*' | xargs sed -i "" -E 's/^([[:space:]]+)mavenCentral\(\)$/\1mavenLocal()\n\1mavenCentral()/g'
+        run: git grep -l 'mavenCentral()' '*.gradle*' | xargs sed -i -E 's/^([[:space:]]+)mavenCentral\(\)$/\1mavenLocal()\n\1mavenCentral()/g'
       - name: "Show local change diff"
         working-directory: square-kotlinpoet
         run: git diff --patch

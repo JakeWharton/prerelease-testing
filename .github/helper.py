@@ -175,10 +175,11 @@ jobs:
 
 		for project, config in projects.items():
 			safe_project = safe_name(project)
-			f.write('  ' + safe_project + ''':
-    runs-on: macos-latest
-    if: ${{ !cancelled() }}
-''')
+			needs_macos = config.get('macos') is True
+
+			f.write('  ' + safe_project + ':\n    runs-on: ')
+			f.write('macos-latest' if needs_macos else 'ubuntu-latest')
+			f.write('\n    if: ${{ !cancelled() }}\n')
 
 			if 'version' in config:
 				f.write('''    outputs:
@@ -210,6 +211,8 @@ jobs:
           path: ''' + safe_project + '\n')
 			if 'ref' in config:
 				f.write('          ref: ' + config['ref'] + '\n')
+			if needs_macos:
+				f.write('      - run: brew install gnu-sed\n')
 			f.write('''      - uses: actions/setup-java@''')
 			f.write(setup_java_version)
 			f.write('''
@@ -255,7 +258,9 @@ jobs:
 
 			f.write('''      - name: "Patch maven local"
         working-directory: ''' + safe_project + '''
-        run: git grep -l 'mavenCentral()' '*.gradle*' | xargs sed -i "" -E 's/^([[:space:]]+)mavenCentral\\(\\)$/\\1mavenLocal()\\n\\1mavenCentral()/g'
+        run: git grep -l 'mavenCentral()' '*.gradle*' | xargs ''')
+			f.write('gsed' if needs_macos else 'sed')
+			f.write(''' -i -E 's/^([[:space:]]+)mavenCentral\\(\\)$/\\1mavenLocal()\\n\\1mavenCentral()/g'
       - name: "Show local change diff"
         working-directory: ''' + safe_project + '''
         run: git diff --patch

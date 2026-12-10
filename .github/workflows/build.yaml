@@ -1213,44 +1213,6 @@ jobs:
         working-directory: JakeWharton-RxWindowIfChanged
         run: ../this/gradlew --continue build
 
-  JakeWharton-shimo:
-    runs-on: macos-latest
-    if: ${{ !cancelled() }}
-    needs:
-      - workflow-up-to-date
-    steps:
-      - name: "Checkout this repository"
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          path: this
-      - name: "Checkout JakeWharton/shimo repository"
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          repository: JakeWharton/shimo
-          submodules: true
-          path: JakeWharton-shimo
-      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-        with:
-          distribution: 'zulu'
-          java-version-file: this/.github/workflows/.java-version
-      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version: '3.15'
-      - name: "Patch external dependencies"
-        run: |
-          pip install -r this/.github/requirements.txt
-          this/.github/helper.py patch-toml JakeWharton-shimo libraries.publishPlugin key mavenPublish
-      - name: "Patch maven local"
-        working-directory: JakeWharton-shimo
-        run: git grep -l 'mavenCentral()' '*.gradle*' | xargs sed -i "" -E 's/^([[:space:]]+)mavenCentral\(\)$/\1mavenLocal()\n\1mavenCentral()/g'
-      - name: "Show local change diff"
-        working-directory: JakeWharton-shimo
-        run: git diff --patch
-      - name: "Check JakeWharton-shimo"
-        working-directory: JakeWharton-shimo
-        run: ../this/gradlew --continue build
-
   JakeWharton-test-distribution-gradle-plugin:
     runs-on: macos-latest
     if: ${{ !cancelled() }}
@@ -1903,7 +1865,6 @@ jobs:
       - JakeWharton-RxRelay
       - JakeWharton-RxReplayingShare
       - JakeWharton-RxWindowIfChanged
-      - JakeWharton-shimo
       - JakeWharton-test-distribution-gradle-plugin
       - JakeWharton-timber
       - JakeWharton-video-swatch

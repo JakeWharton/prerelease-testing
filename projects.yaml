@@ -184,10 +184,6 @@
     kotlin: libraries.kotlinPlugin
     mavenPublish: libraries.mavenPublishPlugin
 
-"JakeWharton/shimo":
-  external_dependencies:
-    mavenPublish: libraries.publishPlugin
-
 "JakeWharton/test-distribution-gradle-plugin":
   external_dependencies:
     agp: libraries.android-gradlePlugin

@@ -205,6 +205,7 @@
     regex: "VERSION_NAME=(.*)"
 
 "JakeWharton/video-swatch":
+  macos: true
   setup:
     - run: brew install ffmpeg
   external_dependencies:
@@ -213,6 +214,7 @@
     "lysine-dev/okio": libraries.okio
 
 "lysine-dev/okio":
+  macos: true
   pre_build: kotlinUpgradeYarnLock
   external_dependencies:
     agp: libraries.android-gradle-plugin

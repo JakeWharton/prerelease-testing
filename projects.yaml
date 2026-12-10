@@ -12,23 +12,6 @@
     file: gradle.properties
     regex: "VERSION_NAME=(.*)"
 
-"cashapp/molecule":
-  pre_build: kotlinUpgradeYarnLock
-  external_dependencies:
-    agp: libraries.android-plugin
-    androidx-compose-runtime: libraries.androidx-compose-runtime
-    dokka: libraries.dokka-plugin
-    kotlin: versions.kotlin
-    kotlinx-serialization: versions.serialization
-    mavenPublish: libraries.maven-publish-plugin
-  internal_dependencies:
-    "cashapp/turbine": libraries.turbine
-    "lysine-dev/okhttp": versions.squareup-okhttp
-    "lysine-dev/retrofit": versions.squareup-retrofit
-  version:
-    file: gradle.properties
-    regex: "VERSION_NAME=(.*)"
-
 "cashapp/paraphrase":
   external_dependencies:
     agp: versions.agp

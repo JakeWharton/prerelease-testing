@@ -1,5 +1,5 @@
 [versions]
-agp = "9.6.0-alpha08"
+agp = "9.6.0-alpha09"
 androidx-compose-runtime = "1.14.0-alpha02"
 dokka = "2.3.1"
 jbCompose = "1.13.0"

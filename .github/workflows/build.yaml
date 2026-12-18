@@ -185,6 +185,7 @@ jobs:
           pip install -r this/.github/requirements.txt
           this/.github/helper.py patch-toml cashapp-turbine plugins.dokka key dokka
           this/.github/helper.py patch-toml cashapp-turbine plugins.kotlin key kotlin
+          this/.github/helper.py patch-toml cashapp-turbine versions.coroutines key kotlinx-coroutines
           this/.github/helper.py patch-toml cashapp-turbine plugins.publish key mavenPublish
       - name: "Patch maven local"
         working-directory: cashapp-turbine
@@ -428,6 +429,7 @@ jobs:
         run: |
           pip install -r this/.github/requirements.txt
           this/.github/helper.py patch-toml JakeWharton-dependency-watch versions.kotlin key kotlin
+          this/.github/helper.py patch-toml JakeWharton-dependency-watch versions.kotlinx-coroutines key kotlinx-coroutines
           this/.github/helper.py patch-toml JakeWharton-dependency-watch versions.kotlinx-serialization key kotlinx-serialization
       - name: "Download internal dependency lysine-dev/okhttp"
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
@@ -600,6 +602,7 @@ jobs:
           pip install -r this/.github/requirements.txt
           this/.github/helper.py patch-toml JakeWharton-finalization-hook libraries.dokka-gradlePlugin key dokka
           this/.github/helper.py patch-toml JakeWharton-finalization-hook versions.kotlin key kotlin
+          this/.github/helper.py patch-toml JakeWharton-finalization-hook versions.kotlinx-coroutines key kotlinx-coroutines
           this/.github/helper.py patch-toml JakeWharton-finalization-hook libraries.maven-publish-gradlePlugin key mavenPublish
       - name: "Patch maven local"
         working-directory: JakeWharton-finalization-hook
@@ -840,6 +843,7 @@ jobs:
           this/.github/helper.py patch-toml JakeWharton-mosaic libraries.dokkaGradlePlugin key dokka
           this/.github/helper.py patch-toml JakeWharton-mosaic libraries.androidx-compose-runtime key androidx-compose-runtime
           this/.github/helper.py patch-toml JakeWharton-mosaic versions.kotlin key kotlin
+          this/.github/helper.py patch-toml JakeWharton-mosaic versions.kotlinx-coroutines key kotlinx-coroutines
           this/.github/helper.py patch-toml JakeWharton-mosaic libraries.mavenPublishGradlePlugin key mavenPublish
       - name: "Download internal dependency JakeWharton/cite"
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
@@ -979,6 +983,7 @@ jobs:
         run: |
           pip install -r this/.github/requirements.txt
           this/.github/helper.py patch-toml JakeWharton-plex-auto-trash versions.kotlin key kotlin
+          this/.github/helper.py patch-toml JakeWharton-plex-auto-trash libraries.kotlinx-coroutines-core key kotlinx-coroutines
           this/.github/helper.py patch-toml JakeWharton-plex-auto-trash versions.kotlinx-serialization key kotlinx-serialization
       - name: "Download internal dependency lysine-dev/okhttp"
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
@@ -1456,6 +1461,7 @@ jobs:
           pip install -r this/.github/requirements.txt
           this/.github/helper.py patch-toml lysine-dev-okhttp versions.dokka key dokka
           this/.github/helper.py patch-toml lysine-dev-okhttp versions.kotlin key kotlin
+          this/.github/helper.py patch-toml lysine-dev-okhttp versions.coroutines key kotlinx-coroutines
           this/.github/helper.py patch-toml lysine-dev-okhttp versions.serialization key kotlinx-serialization
           this/.github/helper.py patch-toml lysine-dev-okhttp versions.ksp key ksp
           this/.github/helper.py patch-toml lysine-dev-okhttp versions.maven-publish key mavenPublish
@@ -1527,6 +1533,7 @@ jobs:
           this/.github/helper.py patch-toml lysine-dev-retrofit libraries.androidPlugin key agp
           this/.github/helper.py patch-toml lysine-dev-retrofit libraries.dokkaPlugin key dokka
           this/.github/helper.py patch-toml lysine-dev-retrofit versions.kotlin key kotlin
+          this/.github/helper.py patch-toml lysine-dev-retrofit libraries.kotlinx-coroutines key kotlinx-coroutines
           this/.github/helper.py patch-toml lysine-dev-retrofit versions.kotlinx-serialization key kotlinx-serialization
           this/.github/helper.py patch-toml lysine-dev-retrofit libraries.gradleMavenPublishPlugin key mavenPublish
       - name: "Download internal dependency lysine-dev/okhttp"
@@ -1652,6 +1659,7 @@ jobs:
           pip install -r this/.github/requirements.txt
           this/.github/helper.py patch-toml sqldelight-sql-psi plugins.dokka key dokka
           this/.github/helper.py patch-toml sqldelight-sql-psi versions.kotlin key kotlin
+          this/.github/helper.py patch-toml sqldelight-sql-psi libraries.coroutines-core key kotlinx-coroutines
           this/.github/helper.py patch-toml sqldelight-sql-psi plugins.mavenPublish key mavenPublish
       - name: "Download internal dependency sqldelight/Grammar-Kit-Composer"
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
@@ -1719,6 +1727,7 @@ jobs:
           this/.github/helper.py patch-toml sqldelight-sqldelight versions.agp key agp
           this/.github/helper.py patch-toml sqldelight-sqldelight versions.dokka key dokka
           this/.github/helper.py patch-toml sqldelight-sqldelight versions.kotlin key kotlin
+          this/.github/helper.py patch-toml sqldelight-sqldelight versions.kotlinx-coroutines key kotlinx-coroutines
           this/.github/helper.py patch-toml sqldelight-sqldelight libraries.kotlinx-serialization-json key kotlinx-serialization
           this/.github/helper.py patch-toml sqldelight-sqldelight plugins.publish key mavenPublish
       - name: "Download internal dependency cashapp/turbine"

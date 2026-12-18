@@ -4,6 +4,7 @@ androidx-compose-runtime = "1.14.0-alpha03"
 dokka = "2.3.1"
 jbCompose = "1.13.0"
 kotlin = "2.5.0"
+kotlinx-coroutines = "1.11.0"
 kotlinx-serialization = "1.13.0"
 ksp = "2.3.15"
 mavenPublish = "0.34.0"
@@ -15,6 +16,7 @@ androidx-compose-runtime = { module = "androidx.compose.runtime:runtime", versio
 dokka = { module = "org.jetbrains.dokka:dokka-gradle-plugin", version.ref = "dokka" }
 jetbrains-compose-ui = { module = "org.jetbrains.compose.ui:ui", version.ref = "jbCompose" }
 kotlin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
+kotlinx-coroutines = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlinx-coroutines" }
 kotlinx-serialization = { module = "org.jetbrains.kotlinx:kotlinx-serialization-core", version.ref = "kotlinx-serialization" }
 ksp = { module = "com.google.devtools.ksp:symbol-processing-gradle-plugin", version.ref = "ksp" }
 mavenPublish = { module = "com.vanniktech:gradle-maven-publish-plugin", version.ref = "gmpp" }

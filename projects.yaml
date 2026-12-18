@@ -29,6 +29,7 @@
   external_dependencies:
     dokka: plugins.dokka
     kotlin: plugins.kotlin
+    kotlinx-coroutines: versions.coroutines
     mavenPublish: plugins.publish
   version:
     file: gradle.properties
@@ -69,6 +70,7 @@
 "JakeWharton/dependency-watch":
   external_dependencies:
     kotlin: versions.kotlin
+    kotlinx-coroutines: versions.kotlinx-coroutines
     kotlinx-serialization: versions.kotlinx-serialization
   internal_dependencies:
     "lysine-dev/okhttp": versions.okhttp
@@ -95,6 +97,7 @@
   external_dependencies:
     dokka: libraries.dokka-gradlePlugin
     kotlin: versions.kotlin
+    kotlinx-coroutines: versions.kotlinx-coroutines
     mavenPublish: libraries.maven-publish-gradlePlugin
   version:
     file: gradle.properties
@@ -129,6 +132,7 @@
     dokka: libraries.dokkaGradlePlugin
     androidx-compose-runtime: libraries.androidx-compose-runtime
     kotlin: versions.kotlin
+    kotlinx-coroutines: versions.kotlinx-coroutines
     mavenPublish: libraries.mavenPublishGradlePlugin
   internal_dependencies:
     "JakeWharton/cite": libraries.citeGradlePlugin
@@ -153,6 +157,7 @@
 "JakeWharton/plex-auto-trash":
   external_dependencies:
     kotlin: versions.kotlin
+    kotlinx-coroutines: libraries.kotlinx-coroutines-core
     kotlinx-serialization: versions.kotlinx-serialization
   internal_dependencies:
     "lysine-dev/okhttp": versions.okhttp
@@ -230,6 +235,7 @@
   external_dependencies:
     dokka: versions.dokka
     kotlin: versions.kotlin
+    kotlinx-coroutines: versions.coroutines
     kotlinx-serialization: versions.serialization
     ksp: versions.ksp
     mavenPublish: versions.maven-publish
@@ -245,6 +251,7 @@
     agp: libraries.androidPlugin
     dokka: libraries.dokkaPlugin
     kotlin: versions.kotlin
+    kotlinx-coroutines: libraries.kotlinx-coroutines
     kotlinx-serialization: versions.kotlinx-serialization
     mavenPublish: libraries.gradleMavenPublishPlugin
   internal_dependencies:
@@ -268,6 +275,7 @@
   external_dependencies:
     dokka: plugins.dokka
     kotlin: versions.kotlin
+    kotlinx-coroutines: libraries.coroutines-core
     mavenPublish: plugins.mavenPublish
   internal_dependencies:
     "sqldelight/Grammar-Kit-Composer": plugins.grammarKitComposer
@@ -282,6 +290,7 @@
     agp: versions.agp
     dokka: versions.dokka
     kotlin: versions.kotlin
+    kotlinx-coroutines: versions.kotlinx-coroutines
     kotlinx-serialization: libraries.kotlinx-serialization-json
     mavenPublish: plugins.publish
   internal_dependencies:
